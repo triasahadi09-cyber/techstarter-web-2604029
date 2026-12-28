@@ -1,0 +1,4 @@
+Nama: Tria Sahadi
+NIM: 000000029
+Bukti Project berhasil dipulihkan dari remote repository.
+Penjelasan: File ini dibuat dari working copy hasil clone pada Pertemuan 4.
