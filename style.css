@@ -62,7 +62,8 @@ body {
   padding: 1.5rem;
 }
 
-.section-block {
+.section-block,
+.registration-card {
   background-color: #ffffff;
   border: 1px solid #dbe2ea;
   border-radius: 12px;
@@ -96,41 +97,31 @@ body {
   border-radius: 8px;
 }
 
-.site-footer {
-  text-align: center;
-  padding: 1.5rem;
-  color: #475569;
-  font-size: 0.9rem;
-}
-
-/* Pertemuan 7: Form & Status DOM */
-.registration-card {
-  background-color: #ffffff;
-  border: 1px solid #dbe2ea;
-  border-radius: 12px;
-  padding: 1.25rem;
-  margin-bottom: 1.5rem;
-}
-
 .registration-card form {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  align-items: center;
+  align-items: flex-end;
   margin-top: 0.75rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .registration-card label {
   font-weight: 700;
-  width: 100%;
 }
 
+.registration-card input[type="text"],
 .registration-card input[type="number"] {
   padding: 0.6rem 0.75rem;
   border: 1px solid #94a3b8;
   border-radius: 8px;
   font-size: 1rem;
-  width: 150px;
+  min-width: 160px;
 }
 
 .registration-card button[type="submit"] {
@@ -156,7 +147,7 @@ body {
 }
 
 .status.neutral {
-  opacity: 0.85;
+  opacity: 0.9;
   color: #334155;
   background-color: #f8fafc;
 }
@@ -171,6 +162,69 @@ body {
   font-weight: 700;
   color: #b42318;
   background-color: #fef3f2;
+}
+
+.list-wrapper {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+#registrationSummary {
+  font-weight: 700;
+  color: #17365d;
+  margin: 0.5rem 0 0.75rem;
+}
+
+#registrationList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#registrationList li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  background-color: #f8fafc;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+}
+
+.item-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #94a3b8;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #ffffff;
+  color: #1f2937;
+}
+
+.btn-delete {
+  border-color: #fca5a5;
+  color: #b42318;
+  background-color: #fef2f2;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: #475569;
+  font-size: 0.9rem;
 }
 
 @media (max-width: 700px) {

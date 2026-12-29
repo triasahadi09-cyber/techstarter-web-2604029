@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechStarter Day 2026 - DOM Interaktif</title>
+  <title>TechStarter Day 2026 - CRUD & localStorage</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <p class="eyebrow">PROJECT APLIKASI WEB - PERTEMUAN 7</p>
+    <p class="eyebrow">PROJECT APLIKASI WEB - PERTEMUAN 8</p>
     <h1>TechStarter Day 2026</h1>
-    <p class="lead">Dari pengguna teknologi menjadi pembuat teknologi — struktur rapi, jarak konsisten, dan interaktif.</p>
+    <p class="lead">Dari pengguna teknologi menjadi pembuat teknologi — struktur rapi, interaktif, dan data tersimpan.</p>
     <nav aria-label="Navigasi utama" class="site-nav">
       <a href="#tentang">Tentang</a>
-      <a href="#registration">Cek Kursi</a>
+      <a href="#registration">Registrasi</a>
+      <a href="#seat-check">Cek Kursi</a>
       <a href="#agenda">Agenda</a>
       <a href="#manfaat">Manfaat</a>
       <a href="#kontak">Kontak</a>
@@ -37,19 +38,61 @@
         <article class="card">
           <h3>Fokus Praktikum</h3>
           <p>
-            Menerapkan struktur HTML semantic, styling CSS yang konsisten, riwayat Git, tata letak responsif, dan interaksi DOM.
+            Menerapkan struktur HTML semantic, CSS responsif, interaksi DOM, CRUD array/object, JSON, dan localStorage.
           </p>
         </article>
       </div>
     </section>
 
-    <section id="registration" class="registration-card" aria-labelledby="registrationTitle">
-      <h2 id="registrationTitle">Cek Ketersediaan Kursi</h2>
+    <section id="registration" class="registration-card" aria-labelledby="registrationFormTitle">
+      <h2 id="registrationFormTitle">Registrasi Peserta</h2>
+      <form id="registrationForm">
+        <div class="form-field">
+          <label for="participantName">Nama peserta</label>
+          <input
+            id="participantName"
+            name="participantName"
+            type="text"
+            required
+            maxlength="60"
+            placeholder="Contoh: Alya"
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="seatRequest">Jumlah kursi</label>
+          <input
+            id="seatRequest"
+            name="seatRequest"
+            type="number"
+            min="1"
+            step="1"
+            required
+            placeholder="Contoh: 2"
+          >
+        </div>
+
+        <button type="submit">Simpan Registrasi</button>
+      </form>
+
+      <p id="seatMessage" class="status neutral" aria-live="polite">
+        Masukkan nama dan jumlah kursi lalu tekan Simpan Registrasi.
+      </p>
+
+      <div class="list-wrapper">
+        <h3 id="registrationTitle">Daftar Registrasi</h3>
+        <p id="registrationSummary">0 registrasi · 0/40 kursi terpakai · Sisa 40 kursi</p>
+        <ul id="registrationList"></ul>
+      </div>
+    </section>
+
+    <section id="seat-check" class="registration-card" aria-labelledby="quickCheckTitle">
+      <h2 id="quickCheckTitle">Cek Ketersediaan Kursi</h2>
       <form id="seatForm">
-        <label for="seatRequest">Jumlah kursi yang dibutuhkan</label>
+        <label for="quickSeatInput">Jumlah kursi yang ingin dicek</label>
         <input
-          id="seatRequest"
-          name="seatRequest"
+          id="quickSeatInput"
+          name="quickSeatInput"
           type="number"
           min="1"
           step="1"
@@ -57,7 +100,7 @@
         >
         <button type="submit">Cek Kursi</button>
       </form>
-      <p id="seatMessage" class="status neutral" aria-live="polite">
+      <p id="quickSeatMessage" class="status neutral" aria-live="polite">
         Masukkan jumlah kursi lalu tekan Cek Kursi.
       </p>
     </section>
@@ -79,12 +122,12 @@
           src="assets/images/lab-komputer.jpg"
           alt="Mahasiswa menggunakan komputer di laboratorium untuk praktik pengembangan web"
         >
-        <figcaption>Struktur HTML yang jelas menjadi fondasi sebelum CSS mengatur tata letak dan JavaScript mengelola interaksi DOM.</figcaption>
+        <figcaption>Struktur HTML yang jelas menjadi fondasi sebelum CSS mengatur tata letak dan JavaScript mengelola interaksi DOM serta penyimpanan data.</figcaption>
       </figure>
       <ul>
         <li>Memahami selector, cascade, specificity, dan source order pada CSS.</li>
         <li>Mengatur box model (content, padding, border, margin) dan box-sizing.</li>
-        <li>Membaca aturan aktif serta aturan yang kalah di DevTools.</li>
+        <li>Menerapkan CRUD pada array of object, JSON, dan localStorage.</li>
         <li>Menyimpan perkembangan project dengan Git.</li>
       </ul>
     </section>
